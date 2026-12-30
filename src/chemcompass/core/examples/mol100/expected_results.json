@@ -1,0 +1,69 @@
+{
+  "_note": "Observed on the reference run (2026-09-23, release code, real ASKCOS/PubChem/LookChem). Supplier sites and ASKCOS MCTS are stochastic, so judge by the structural checks in the README, not by exact equality.",
+  "stage1_smiles": {
+    "unique_smiles": 100
+  },
+  "stage2_cas": {
+    "cas_found": 30,
+    "no_cas": 70
+  },
+  "stage2b_suppliers": {
+    "tested": 30,
+    "askcos_buyable": 12,
+    "askcos_no_supplier": 18,
+    "lookchem_hits": 9,
+    "chemicalbook_hits": 6,
+    "three_source_union": 21
+  },
+  "stage3_askcos": {
+    "valid": 70,
+    "with_pathways": 56,
+    "zero_pathways": 14,
+    "by_stratum_expectation": {
+      "C_nocas_t7hit": "all 30 have pathways",
+      "D_nocas_pathway": "all 25 have pathways",
+      "E_nocas_zeropath": "~all 15 have zero pathways"
+    }
+  },
+  "stage4_routes": {
+    "targets": 70,
+    "route_files": 360
+  },
+  "stage5_conditions": {
+    "routes_validated": 346,
+    "zero_recommendation_routes": 8
+  },
+  "stage6_format": {
+    "payloads_validated": 623
+  },
+  "stage7_paroutes": {
+    "routes_classified": 346,
+    "accepted": 71,
+    "rejected": 275,
+    "accepted_per_host": {
+      "bezcoa_0.01_0.3": 17,
+      "levpuz_0.01_0.3": 33,
+      "qupyik_0.01_0.3": 21
+    }
+  },
+  "stage8_selector": {
+    "routes_in": 71,
+    "model_responses": 213,
+    "top_selected": 57,
+    "responses_per_host": {
+      "bezcoa": 17,
+      "levpuz": 20,
+      "qupyik": 20
+    }
+  },
+  "wall_clock": {
+    "stage1_plus_2": "72 s",
+    "stage2b_fallback": "~19 min (anti-ban serial)",
+    "stage3": "~7 min (70 molecules, 3 workers)",
+    "stage4": "2.4 s",
+    "stage5": "147 s",
+    "stage6": "3.2 s",
+    "stage7": "15 s",
+    "stage8": "~67 min (213 model calls)"
+  }
+}

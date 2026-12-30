@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chemcompass-agent"
+version = "0.1.0"
+description = "LangChain agent + LangGraph workflow layer over the ChemCompass compute core"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.0",
+  "langgraph-checkpoint-sqlite>=3.0",
+  "langchain>=1.0",
+  "langchain-core>=1.0",
+  "langchain-openai>=1.0",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+compute = [
+  "rdkit>=2023.9",
+  "requests>=2.28",
+  "certifi>=2023.7",
+  "urllib3>=2.0",
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+]
+browser = ["playwright>=1.40"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"chemcompass" = [
+  "core/LICENSE",
+  "core/SOURCE.md",
+  "core/code/chemcompass.py",
+  "core/code/chemistry_checker/*.py",
+  "core/code/supplier_finder/*.py",
+  "core/code/synthesis_planner/*.py",
+  "core/code/route_selector/*.py",
+  "core/code/shared/*.py",
+  "core/code/shared/local_cas_db.json",
+  "core/code/shared/tools/*.py",
+  "core/examples/mol100/*.json",
+  "core/examples/mol100/input/*.sdf",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs the real compute core and a workspace"]
